@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>App Scraper</title>
+    <link rel="icon" type="image/x-icon" href="/static/Ai.png" />
+
+    <!-- Bootstrap core CSS -->
+    <link href="/static/styles.css" rel="stylesheet">
+
+    <style>
+      /* Rotating ring loader style */
+      .loading-spinner {
+        display: none; /* Hidden by default */
+        position: relative;
+        width: 50px;
+        height: 50px;
+        margin: 20px auto;
+      }
+
+      .ring {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border: 4px solid transparent;
+        border-top: 4px solid #007bff;
+        border-radius: 50%;
+        animation: rotate 1s linear infinite;
+      }
+
+      .dot {
+        width: 12px;
+        height: 12px;
+        background-color: #007bff;
+        border-radius: 50%;
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+      }
+
+      @keyframes rotate {
+        0% { transform: rotate(0deg); }
+        100% { transform: rotate(360deg); }
+      }
+
+      /* Style for the error message */
+      .error-message {
+        color: red;
+        margin-top: 10px;
+        display: none;
+      }
+    </style>
+  </head>
+  <body class="text-center">
+    <main class="form-signin">
+      <form action="/static/Ai.png" method="post" id="scrapingForm" onsubmit="handleScraping(event)">
+        <img class="mb-4" src="/static/Ai.png" alt="Logo" width="72" height="57">
+        <h1 class="h3 mb-3 fw-normal">App Scraper</h1>
+
+        <div class="form-floating">
+          <input type="url" class="form-control" name="search_url" id="floatingURL" placeholder="Scraping URL" required>
+          <label for="floatingURL"></label>
+        </div>
+
+        <div class="error-message" id="errorMessage"></div> <!-- Error message container -->
+
+<!--        <br>-->
+        <button class="w-100 btn btn-lg btn-primary" type="submit">Start</button>
+      </form>
+
+      <!-- Loading spinner with rotating ring and center dot -->
+      <div class="loading-spinner" id="loadingSpinner">
+        <div class="ring"></div>
+        <div class="dot"></div>
+      </div>
+
+      <br>
+      <!-- Direct link for the download button -->
+      <a href="/download-apps">
+        <button class="w-100 btn btn-lg btn-secondary" type="button">Download CSV</button>
+      </a>
+
+      <br><br>
+      <!-- Year Input and Button for Apps Released in Year -->
+      <div class="form-floating">
+        <input type="number" class="form-control" id="yearInput" placeholder="Enter Year" required>
+        <label for="yearInput"></label>
+      </div>
+      <a id="downloadYearBtn" href="#" onclick="downloadAppsReleasedInYear(event)">
+        <button class="w-100 btn btn-lg btn-secondary" type="button">Download in Year</button>
+      </a>
+
+      <p class="mt-5 mb-3 text-muted">&copy; 2024 App Scraper</p>
+    </main>
+
+    <script>
+      async function handleScraping(event) {
+        event.preventDefault();
+
+        const form = document.getElementById('scrapingForm');
+        const loadingSpinner = document.getElementById('loadingSpinner');
+        const errorMessage = document.getElementById('errorMessage');
+
+        // Clear any previous errors and show the loading spinner
+        errorMessage.style.display = 'none';
+        errorMessage.textContent = '';
+        loadingSpinner.style.display = 'block';
+
+        // Create FormData from form for AJAX request
+        const formData = new FormData(form);
+
+        try {
+          // Send form data using Fetch API (AJAX)
+          const response = await fetch('/start-scraping', {
+            method: 'POST',
+            body: formData
+          });
+
+          // Hide the loading spinner
+          loadingSpinner.style.display = 'none';
+
+          if (!response.ok) {
+            // Display error if response is not OK
+            const errorData = await response.json();
+            errorMessage.textContent = errorData.detail || 'An error occurred during scraping.';
+            errorMessage.style.display = 'block';
+          } else {
+            // Redirect to homepage after successful scraping
+            window.location.href = '/';
+          }
+        } catch (error) {
+          // Handle network or unexpected errors
+          loadingSpinner.style.display = 'none';
+          errorMessage.textContent = 'An unexpected error occurred. Please try again later.';
+          errorMessage.style.display = 'block';
+        }
+      }
+
+      // Download apps released in the selected year
+      function downloadAppsReleasedInYear(event) {
+        event.preventDefault();
+
+        const year = document.getElementById('yearInput').value;
+        if (!year) {
+          alert("Please enter a year.");
+          return;
+        }
+
+        // Create the download link for the year
+        const downloadUrl = `/download-apps-released-in-year?year=${year}`;
+        window.location.href = downloadUrl;
+      }
+    </script>
+  </body>
+</html>

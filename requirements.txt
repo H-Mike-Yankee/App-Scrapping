@@ -1,0 +1,10 @@
+fastapi
+uvicorn
+google-play-scraper
+pymongo
+selenium
+bs4
+python-dotenv
+pandas  # Optional: Useful for additional data manipulation tasks
+requests  # Optional: General-purpose HTTP library
+starlette

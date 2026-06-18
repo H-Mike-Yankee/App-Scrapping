@@ -1,0 +1,93 @@
+/* Full-page background image */
+html,
+body {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-image: url('/static/tec.jpg'); /* Update the path if needed */
+  background-size: cover;
+  background-repeat: no-repeat;
+  background-position: center;
+  font-family: monospace;
+}
+
+/* Centered form styling */
+.form-signin {
+  width: 100%;
+  max-width: 360px;
+  padding: 20px;
+  margin: auto;
+  background-color: rgb(200 213 231 / 90%); /* Slightly transparent white background */
+  border-radius: 8px;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+  text-align: center; /* Centers all content inside the form */
+}
+
+/* Centered image styling */
+.form-signin img {
+  display: block;
+  margin: 0 auto 20px; /* Centers image horizontally and adds margin below */
+}
+
+/* Centered button styling */
+button, .btn {
+  width: 100%;
+  max-width: 160px;
+  margin: 0px auto;
+  font-weight: 600;
+  padding: 8px;
+  border-radius: 18px;
+  background-clip: text;
+}
+
+.form-signin h1 {
+  font-weight: 700;
+  color: #333333;
+  margin-bottom: 20px;
+}
+
+.form-floating {
+  margin-bottom: 15px;
+}
+
+.form-control {
+  height: 28px;
+  width: 276px;
+  padding: 6px;
+  border-radius: 28px;
+  text-align: center;
+  background-clip: text;
+  border: 1px solid #007bff;
+  background-color: #fff;
+  }
+
+.form-control:focus {
+  border-color: #007bff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.5);
+}
+
+.btn-primary {
+  background-color: #fff;
+  border-color: #007bff;
+}
+
+.btn-secondary {
+  background-color: #fff;
+  border-color: #007bff;
+}
+
+.text-muted {
+  color: #6c757d !important;
+}
+
+/* Footer text styling */
+p {
+  margin-top: 40px;
+  color: #6c757d;
+}
